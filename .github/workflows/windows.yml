@@ -32,6 +32,8 @@ jobs:
             if ($Image -cnotmatch '\A[a-z0-9][a-z0-9./_-]*:([a-zA-Z0-9._-]*ltsc2022)@sha256:[a-f0-9]{64}\z') { throw 'Expected a digest-pinned LTSC 2022 image' }
           }
           Assert-Base $BaseImage
+          if ($env:FLOOR -cnotmatch '\A[1-9][0-9]*\z') { throw 'Expected a positive integer floor' }
+          [void]([int]$env:FLOOR)
           $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_ENVIRONMENT -cne 'github-hosted') { throw 'Refusing cache operations outside a GitHub-hosted VM' }
           $endpoint = docker context inspect default --format '{{.Endpoints.docker.Host}}'
