@@ -52,6 +52,13 @@ jobs:
               if ($probeExit -eq 0 -or $engine -notmatch 'open //\./pipe/docker_engine: The system cannot find the file specified\.' -or $probe -eq $maxReadinessProbes) {
                   throw "Expected Windows local layer store (probe $probe, exit $probeExit): $engine"
               }
+              if ($probe -eq 3) {
+                  $service = Get-Service -Name docker -ErrorAction Stop
+                  Write-Host "Docker service: $($service.Status), start type: $($service.StartType)"
+                  if ($service.Status -eq 'Stopped' -and $service.StartType -in 'Automatic', 'Manual') {
+                      Start-Service -Name docker -ErrorAction Stop
+                  }
+              }
               Write-Host "Waiting for the local Docker named pipe (probe $probe/$maxReadinessProbes)"
               Start-Sleep -Seconds 5
           }

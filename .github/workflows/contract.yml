@@ -1,0 +1,13 @@
+name: Windows contract
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  contract:
+    uses: ./.github/workflows/windows.yml
+    with:
+      base: mcr.microsoft.com/windows/servercore:ltsc2022@sha256:0b20e2a69f6596cccca3921b52c6d7c3590fe462885b33c9b2e65f5205357764
+      floor: 16

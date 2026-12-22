@@ -1,0 +1,7 @@
+*
+!.github/
+!.github/workflows/
+!.github/workflows/windows.yml
+!ci/
+!ci/test.ps1
+!ci/Dockerfile
